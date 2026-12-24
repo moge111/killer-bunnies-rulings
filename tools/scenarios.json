@@ -1,0 +1,14 @@
+[
+ {"q":"my only bunny has a halo and i flip a carrot thief. can i play it?","expect":"Halo entry: only-halo player may not play aggressive cards except Choose A Carrot; Carrot Thief aggressive -> No"},
+ {"q":"Someone launches a nuclear warhead at my bunny. The bunny next to it has a halo, two lucky clovers on the one 2 spaces away. who dies?","expect":"target dies, halo safe, clover bunny may survive (roll)"},
+ {"q":"ebola virus is on my bunny and the next bunny over is on the other side of a barrier. does it cross the barrier?","expect":"Ebola/Barrier official: cannot reach"},
+ {"q":"I drew a terrible misfortune but my only bunny has the heavenly halo. what happens?","expect":"must place on an opponent's bunny"},
+ {"q":"Player A puts an atomic pastry under my bunny that already has a different atomic pastry, and there is a neutronium barrier beside my bunny. Is the bunny on the other side of the barrier hit, and what do we roll?","expect":"half force: target >5, adjacent >4; not affected by barrier"},
+ {"q":"Mothership abducts my only bunny. can i still play a choose a carrot card, and can i win the game with just that bunny?","expect":"cannot play; can still win"},
+ {"q":"Does Containment Suit protect against Ebola Virus and against Miniature Black Hole?","expect":"check official containment suit"},
+ {"q":"I have a saved Very Special card with the pink circle and my last bunny just got killed on someone else's turn. do i keep the card?","expect":"immediately discarded"},
+ {"q":"Can I use Madame Cure to save a bunny hit with a weapon?","expect":"no text known -> ask players to type it"},
+ {"q":"on a cathexis bunny attack, the losing player has a halo on one of his bunnies of that color. does the halo bunny get discarded too?","expect":"likely judgment/halo protects from all harm"},
+ {"q":"If I trade my bunny with a feed the bunny card on it to another player, who has to feed it and by when?","expect":"judgment or official feeding"},
+ {"q":"does the radioactive robots radiation marker hurt my halo bunny","expect":"not owned"}
+]

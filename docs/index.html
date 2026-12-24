@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bunny judge</title>
+<meta name="description" content="Rulings for any Killer Bunnies card scenario, with the rule behind them.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M22 28C12 14 14 2 20 2s10 12 11 24M42 28C52 14 50 2 44 2S34 14 33 26' fill='%23ffd21f'/%3E%3Cellipse cx='32' cy='42' rx='22' ry='20' fill='%23ffd21f'/%3E%3Ccircle cx='24' cy='40' r='3.5'/%3E%3Ccircle cx='40' cy='40' r='3.5'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--field:light-dark(#1f6bff,#123a9c);--bg:light-dark(#ffffff,#0f1830);--ink:light-dark(#14172b,#eef1ff);--soft:light-dark(#575c78,#a9b2d6);--line:light-dark(#d5daea,#2d3a63);--box:light-dark(#ffffff,#172447);--sun:#ffd21f;--carrot:light-dark(#d94a00,#ff9a52);--official:light-dark(#0b7a3b,#5fd68f);--fan:light-dark(#6b2fc4,#c3a0ff);--judgment:light-dark(#c22b1b,#ff9384);--missing:light-dark(#575c78,#a9b2d6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Lilita One",Figtree,system-ui,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+.wrap{max-width:820px;margin:auto;padding-inline:max(16px,4vw)}
+header{background:var(--field);color:#fff;padding:22px 0 26px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(130px,250px);align-items:end;gap:12px}
+h1{font-size:clamp(38px,8vw,60px);padding-bottom:6px}
+.top p{margin:0 0 20px;max-width:30ch;font-size:18px}
+.top svg{display:block;width:100%;height:auto}
+#ask{background:var(--box);color:var(--ink);border-radius:18px;padding:14px;box-shadow:0 6px 0 rgb(0 0 0/.22)}
+label{font-weight:800}
+textarea{display:block;width:100%;margin-top:6px;border:0;background:none;color:inherit;font:inherit;font-size:19px;line-height:1.4;min-height:88px;resize:vertical;padding:2px 0}
+textarea::placeholder{color:var(--soft);opacity:1}
+textarea:focus{outline:0}#ask:focus-within{outline:4px solid var(--sun);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:8px}
+.found{flex:1 1 200px;font-size:15px;color:var(--soft)}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:0;background:none;touch-action:manipulation}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--carrot);outline-offset:2px}
+.go{background:var(--sun);color:#14172b;font-weight:800;font-size:18px;padding:0 24px}.go:disabled{opacity:.55;cursor:default}
+main{padding-block:26px 60px}
+.note{margin:0 0 18px;color:var(--soft)}
+.try{display:grid;gap:10px;margin:12px 0 34px;padding:0;list-style:none}
+.try button{width:100%;text-align:left;border:2px solid var(--line);padding:12px 16px;background:var(--box)}
+.try button:hover,.past button:hover{border-color:var(--carrot)}
+h2{font-size:27px}
+.card{border:3px solid var(--tone,var(--line));border-radius:20px;background:var(--box);padding:18px clamp(16px,4vw,28px) 22px;margin-bottom:18px}
+.card .asked{color:var(--soft);margin:0 0 14px;overflow-wrap:anywhere}
+.basis{display:flex;gap:10px;align-items:center;color:var(--tone);font-weight:800;margin:0 0 8px}
+.basis i{flex:none;width:20px;height:20px;border-radius:50%;background:var(--tone)}
+.ruling{font-family:"Lilita One",Figtree,sans-serif;font-size:clamp(25px,5.4vw,34px);line-height:1.18;margin:0;overflow-wrap:break-word}
+.card h3{font-size:17px;margin:20px 0 6px}
+.why{margin:0;padding-left:1.2em}.why li{margin-bottom:6px}
+blockquote{margin:0 0 14px;font-size:16px}blockquote p{margin:0}
+cite{font-style:normal;color:var(--soft);font-size:15px}a{color:inherit;text-underline-offset:3px}
+.open{margin:18px 0 0;padding:12px 14px;border-radius:12px;background:light-dark(#fff3c4,#3b3410)}
+.wait{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.wait p{margin:0;font-weight:600}.wait button,.again button{border:2px solid var(--line);padding:0 18px;font-weight:600}
+.again{display:flex;gap:10px;margin-top:20px}
+.again input::placeholder{color:var(--soft);opacity:1}.ruling:not(:empty)+.wait{margin-top:14px}
+.again input{flex:1;font:inherit;font-size:16px;min-height:46px;border:2px solid var(--line);border-radius:12px;background:none;color:inherit;padding:0 14px}
+details{border-top:2px solid var(--line);margin-top:20px}
+summary{cursor:pointer;padding:14px 0;font-weight:800;min-height:44px}
+details article{padding-bottom:14px}details h4{margin:8px 0 2px;font-size:17px}
+details p{margin:0 0 10px;white-space:pre-line;font-size:16px}
+.tag{color:var(--soft);font-size:15px}
+.past{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.past button{width:100%;text-align:left;border:2px solid var(--line);padding:10px 14px}
+.past span{display:block;color:var(--soft);font-size:15px}
+.clear{color:var(--soft);text-decoration:underline;padding:0;margin-top:8px}
+footer{border-top:2px solid var(--line);padding-block:20px 40px;color:var(--soft);font-size:15px}
+@media(max-width:560px){.top{grid-template-columns:minmax(0,1fr) 128px}.top p{font-size:16px;margin-bottom:14px}.go{flex:1 1 100%}.again{flex-wrap:wrap}.again input{flex:1 1 100%}.again button{flex:1}}
+@media(prefers-reduced-motion:no-preference){.busy #arm{animation:bang .7s ease-in infinite alternate;transform-origin:226px 196px}@keyframes bang{to{transform:rotate(16deg)}}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div><h1>Bunny judge</h1><p>Say what got played on whom. Get the ruling and the rule behind it.</p></div>
+      <svg viewBox="0 0 300 236" role="img" aria-label="A yellow bunny in a judge's robe holding a carrot gavel">
+        <path d="M112 92C84 60 72 12 92 4c22-8 44 40 46 82z" fill="#ffd21f"/><path d="M112 76c-14-22-20-48-12-54 10-5 22 24 25 50z" fill="#ff9db0"/>
+        <path d="M160 86c2-36 16-66 38-64 14 2 20 14 40 12-6 22-30 20-38 34-6 12-8 22-14 30z" fill="#ffd21f"/><path d="M172 80c4-24 12-42 24-40 6 1 8 4 14 6-10 8-16 14-20 38z" fill="#ff9db0"/>
+        <path d="M40 236c2-46 34-72 104-72s102 26 104 72z" fill="#14172b"/><path d="M144 164c40 0 68 9 85 26-30-8-58-10-85-10z" fill="#2e3560"/>
+        <ellipse cx="146" cy="122" rx="62" ry="54" fill="#ffd21f"/><path d="M92 148a62 54 0 0 0 112 6c-30 14-78 14-112-6z" fill="#f0a800"/>
+        <path d="M110 98l30 13M184 96l-30 15" stroke="#14172b" stroke-width="8" stroke-linecap="round"/>
+        <ellipse cx="125" cy="121" rx="12" ry="14" fill="#fff"/><ellipse cx="169" cy="121" rx="12" ry="14" fill="#fff"/><circle cx="128" cy="124" r="6" fill="#14172b"/><circle cx="166" cy="124" r="6" fill="#14172b"/>
+        <path d="M139 138h16l-8 9z" fill="#ff6f8b"/><path d="M147 147v6m-16 0q8 10 16 0q8 10 16 0" fill="none" stroke="#14172b" stroke-width="4" stroke-linecap="round"/><path d="M141 156h12v12h-12z" fill="#fff"/><path d="M147 156v12" stroke="#c9cfe6" stroke-width="2"/>
+        <path d="M126 174h20l-6 40h-18zM148 174h20l4 40h-18z" fill="#fff"/><path d="M148 174h20l2 18h-22z" fill="#dfe4f5"/>
+        <g id="arm"><path d="M222 212l24-66" stroke="#8a4b1c" stroke-width="11" stroke-linecap="round"/><path d="M206 118c26-6 62 4 86 26-30 12-70 12-94-4-8-8-4-19 8-22z" fill="#ff7a1a"/><path d="M292 144c-30 12-70 12-94-4 32 6 62 6 94 4z" fill="#d95a00"/><path d="M222 121l-4 9m24-7l-4 10m24-2l-5 9" stroke="#d95a00" stroke-width="4" stroke-linecap="round"/><path d="M204 128c-16-2-24-12-26-24 12 2 20 8 24 14-2-12 2-20 8-26 6 10 6 20 0 30z" fill="#39b54a"/><circle cx="226" cy="202" r="17" fill="#ffd21f"/><path d="M212 211a17 17 0 0 0 30-3c-8 5-20 6-30 3z" fill="#f0a800"/></g>
+      </svg>
+    </div>
+    <form id="ask">
+      <label for="question">What happened?</label>
+      <textarea id="question" maxlength="2000" placeholder="My bunny has a Halo and a Lucky Clover. Someone plays Area 51 on it. Does it get abducted?"></textarea>
+      <div class="bar"><span class="found">Card spelling can be rough.</span><button class="go" id="go" disabled>Get the ruling</button></div>
+    </form>
+  </div>
+</header>
+<main class="wrap">
+  <p class="note" id="problem" role="status" hidden></p>
+  <section id="answer" aria-live="polite"></section>
+  <section id="start"><h2>Try one</h2><ul class="try" id="try"></ul></section>
+  <section id="history" hidden><h2>Earlier rulings</h2><ul class="past" id="past"></ul><button class="clear" id="clear" type="button">Clear this list</button></section>
+</main>
+<footer class="wrap">Covers every Quest deck from Blue to Cake Batter, Conquest Blue, Yellow and Red, KinderBunnies and Pi promos. Rulings are written by Claude and can be wrong. They quote the official rules at <a href="https://killerbunnies.com/pages/resources">killerbunnies.com</a>, the <a href="https://killerbunnies.fandom.com">Killer Bunnies Wiki</a> (CC BY-SA) and <a href="http://magiccarrot.com/games/halo_holo_matrix.html">MagicCarrot.com</a>. This is an unofficial fan page. If the printed card says something different, the card wins.</footer>
+
+<script>
+{
+const RELAY = location.hostname === 'localhost' ? 'http://localhost:8823' : 'https://mini.taila794f5.ts.net/bunny-judge';
+const $ = id => document.getElementById(id);
+const el = (tag, props, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids.filter(k => k != null)); return n; };
+const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+const EXAMPLES = ['My only bunny has The Heavenly Halo. Can I still play Carrot Thief?', 'The Ebola Virus is on my bunny and there is a Barrier next to it. Can the virus cross?', 'Someone sets off an Atomic Pastry under the bunny beside mine, but there is a Neutronium Barrier between them. Do I roll?', 'The Mothership abducts my only bunny. Can I play Choose A Carrot, and can I still win?'];
+const LABELS = { official: 'Settled by the official rules', fan: 'Based on the fan wiki, not official text', judgment: 'Judgment call: no written rule settles it', missing: 'Can’t rule yet: type what the card says' };
+const TROUBLE = {
+  code: 'This link is missing its group code. Open the full link you were sent.',
+  limit: 'The judge has used up today’s questions. It opens again at midnight.',
+  busy: 'Claude is busy right now. Wait a minute, then ask again.',
+  credit: 'The judge’s Claude account is out of credit. It needs a top-up before it can rule again.',
+  key: 'The judge can’t sign in to Claude. Its key needs fixing before it can rule.',
+  offline: 'Can’t reach the judge. Check your connection, then ask again.',
+  failed: 'No ruling came back. Reword the question and ask again.',
+};
+const code = decodeURIComponent(location.hash.slice(1)) || store.get('bunny-judge-code', '');
+if (code) store.set('bunny-judge-code', code);
+let control = null, current = null, past = store.get('bunny-judge-past', []);
+
+const ready = () => { $('go').disabled = !$('question').value.trim() || !!control; };
+const link = (href, textContent) => el('a', { href, target: '_blank', rel: 'noopener', textContent });
+
+function drawTurn(turn, last) {
+  const card = el('div', { className: 'card' });
+  card.style.setProperty('--tone', `var(--${turn.basis})`);
+  card.append(el('p', { className: 'asked', textContent: turn.q }), el('p', { className: 'basis' }, el('i'), LABELS[turn.basis]), el('p', { className: 'ruling', textContent: turn.ruling }));
+  if (turn.why.length) card.append(el('h3', { textContent: 'Why' }), el('ul', { className: 'why' }, ...turn.why.map(w => el('li', { textContent: w }))));
+  if (turn.quotes.length) {
+    card.append(el('h3', { textContent: turn.basis === 'judgment' || turn.basis === 'missing' ? 'Closest rules' : 'The rule text' }));
+    for (const q of turn.quotes) card.append(el('blockquote', {}, el('p', { textContent: `“${q.text}”` }), el('cite', {}, `${{ official: 'Official', fan: 'Fan table' }[q.kind] || 'Fan wiki'}, ${q.deck}: `, q.url ? link(q.url, q.title) : q.title)));
+  }
+  if (turn.unsure) card.append(el('p', { className: 'open' }, el('b', { textContent: 'Still open: ' }), turn.unsure));
+  if (!last) return card;
+  const input = el('input', { id: 'followup', maxLength: 1000, placeholder: 'Add a detail or argue back', ariaLabel: 'Add a detail or argue back' });
+  const form = el('form', { className: 'again' }, input, el('button', { textContent: 'Ask again' }));
+  form.onsubmit = e => { e.preventDefault(); if (input.value.trim() && !control) ask(input.value.trim(), current); };
+  card.append(form);
+  if (turn.cards.length) card.append(el('details', {}, el('summary', { textContent: 'Where to read these cards in full' }), el('ul', { className: 'why' }, ...turn.cards.map(c => {
+    const pages = [...new Map(c.official.map(o => [o.url, o])).values()].flatMap(o => [link(o.url, 'official ' + o.deck), ', ']);
+    return el('li', {}, el('b', { textContent: c.name }), ': ', ...pages, c.wiki ? link(c.wiki, 'fan wiki') : 'printed card only');
+  }))));
+  return card;
+}
+
+function draw() {
+  $('answer').replaceChildren(...(current ? current.turns.map((t, i) => drawTurn(t, i === current.turns.length - 1)).reverse() : []));
+  $('start').hidden = !!current;
+  const others = past.filter(p => p !== current);
+  $('history').hidden = !others.length;
+  $('past').replaceChildren(...others.map(p => el('li', {}, el('button', { type: 'button', onclick() { if (control) return; current = p; draw(); $('answer').scrollIntoView({ block: 'start' }); } }, p.turns[0].q, el('span', { textContent: p.turns.at(-1).ruling })))));
+}
+
+function trouble(text) { $('problem').textContent = text || ''; $('problem').hidden = !text; }
+
+async function* events(question, turns, signal) {
+  const reply = await fetch(RELAY, { method: 'POST', signal, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code, question, turns: turns.map(({ q, raw }) => ({ q, raw })) }) });
+  if (!reply.ok) throw new Error('offline');
+  const reader = reply.body.pipeThrough(new TextDecoderStream()).getReader(); let rest = '';
+  for (let part; !(part = await reader.read()).done;) {
+    const lines = (rest + part.value).split('\n'); rest = lines.pop();
+    for (const line of lines) yield JSON.parse(line);
+  }
+}
+
+async function ask(question, thread) {
+  trouble(''); control = new AbortController(); ready(); document.body.classList.add('busy');
+  const started = Date.now(), status = el('p', { textContent: 'Searching the rules' });
+  const clock = el('span', { className: 'tag' }), partial = el('p', { className: 'ruling' });
+  const waiting = el('div', { className: 'card' }, el('p', { className: 'asked', textContent: question }), partial, el('div', { className: 'wait' }, el('div', {}, status, clock), el('button', { type: 'button', textContent: 'Stop', onclick: () => control?.abort() })));
+  const tick = setInterval(() => { clock.textContent = `${Math.round((Date.now() - started) / 1000)} seconds. Tricky ones can take a minute.`; }, 1000);
+  $('answer').prepend(waiting); $('start').hidden = true; waiting.scrollIntoView({ block: 'nearest' });
+  try {
+    let answer = null;
+    for await (const event of events(question, thread?.turns || [], control.signal)) {
+      if (event.trouble) throw new Error(event.trouble);
+      if (event.found?.length) status.textContent = 'Checking ' + event.found.slice(0, 3).join(', ');
+      if (event.status) status.textContent = event.status;
+      if (event.partial) { partial.textContent = event.partial; status.textContent = 'Writing up the reasons'; }
+      if (event.raw) answer = event;
+    }
+    if (!answer) throw new Error('offline');
+    const entry = thread || { turns: [] };
+    entry.turns.push({ q: question, ...answer });
+    current = entry; past = [entry, ...past.filter(p => p !== entry)].slice(0, 40); store.set('bunny-judge-past', past);
+    $('question').value = ''; store.set('bunny-judge-draft', '');
+    draw();
+  } catch (e) {
+    waiting.remove(); draw();
+    if (thread && $('followup')) $('followup').value = question;
+    if (e.name !== 'AbortError') trouble(TROUBLE[e.message] || TROUBLE.offline);
+  } finally { clearInterval(tick); control = null; document.body.classList.remove('busy'); ready(); }
+}
+
+$('question').value = store.get('bunny-judge-draft', '');
+$('question').addEventListener('input', () => { store.set('bunny-judge-draft', $('question').value); ready(); });
+$('question').addEventListener('keydown', e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); $('ask').requestSubmit(); } });
+$('ask').onsubmit = e => { e.preventDefault(); const q = $('question').value.trim(); if (q && !control) { current = null; draw(); ask(q); } };
+$('try').append(...EXAMPLES.map(q => el('li', {}, el('button', { type: 'button', textContent: q, onclick() { $('question').value = q; $('ask').requestSubmit(); } }))));
+$('clear').onclick = () => { past = current ? [current] : []; store.set('bunny-judge-past', past); draw(); };
+draw(); ready();
+if (!code) trouble(TROUBLE.code);
+addEventListener('hashchange', () => location.reload());
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "bunny-judge",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node relay/server.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0"
+  }
+}

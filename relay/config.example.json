@@ -1,0 +1,6 @@
+{
+  "port": 8823,
+  "code": "a random group code, sent to friends inside the link",
+  "questionsPerDay": 150,
+  "origins": ["https://YOUR-GITHUB-NAME.github.io"]
+}
