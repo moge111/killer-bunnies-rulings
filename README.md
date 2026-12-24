@@ -24,6 +24,8 @@ npm start
 
 The relay listens on localhost only. Put an HTTPS address in front of it and set that address as `RELAY` in `docs/index.html`.
 
+The relay also serves the page itself at its own address. Use that link on devices in the same Tailscale network, where Chrome blocks the GitHub page from reaching the relay.
+
 Friends open the page with the group code after a `#`: `https://YOUR-GITHUB-NAME.github.io/killer-bunnies-rulings/#CODE`. To lock everyone out, change `code` in `relay/config.json` and restart the relay. `questionsPerDay` caps the cost. `relay/usage.json` shows today's questions and an estimate of the dollars spent.
 
 Claude Opus 5.6 needs 30-day data retention, so Anthropic keeps questions for that long.

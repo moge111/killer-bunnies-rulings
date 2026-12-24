@@ -113,7 +113,7 @@ const TROUBLE = {
   busy: 'Claude is busy right now. Wait a minute, then ask again.',
   credit: 'The judge’s Claude account is out of credit. It needs a top-up before it can rule again.',
   key: 'The judge can’t sign in to Claude. Its key needs fixing before it can rule.',
-  offline: 'Can’t reach the judge. Check your connection, then ask again.',
+  offline: 'Can’t reach the judge. Check your connection, then ask again. ',
   failed: 'No ruling came back. Reword the question and ask again.',
 };
 const code = decodeURIComponent(location.hash.slice(1)) || store.get('bunny-judge-code', '');
@@ -153,7 +153,10 @@ function draw() {
   $('past').replaceChildren(...others.map(p => el('li', {}, el('button', { type: 'button', onclick() { if (control) return; current = p; draw(); $('answer').scrollIntoView({ block: 'start' }); } }, p.turns[0].q, el('span', { textContent: p.turns.at(-1).ruling })))));
 }
 
-function trouble(text) { $('problem').textContent = text || ''; $('problem').hidden = !text; }
+function trouble(text) {
+  $('problem').textContent = text || ''; $('problem').hidden = !text;
+  if (text === TROUBLE.offline && !RELAY.startsWith(location.origin)) $('problem').append(link(`${RELAY}#${encodeURIComponent(code)}`, 'Still stuck? Open the direct page.'));
+}
 
 async function* events(question, turns, signal) {
   const reply = await fetch(RELAY, { method: 'POST', signal, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code, question, turns: turns.map(({ q, raw }) => ({ q, raw })) }) });
